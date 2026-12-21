@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha evolução</title>
+<meta name="theme-color" content="#4fb3e8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Cores e tema (claro e escuro) ===== */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1726);
+  --ink:light-dark(#10223a,#e8eef6);
+  --soft:light-dark(#5a6b80,#9fb0c4);
+  --sky:light-dark(#4fb3e8,#16466b);
+  --skyInk:light-dark(#0b2236,#ffffff);
+  --card:light-dark(#f1f6fa,#12233a);
+  --line:light-dark(#d9e3ec,#22354f);
+  --acc:#ff7a1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}
+h2{font-size:22px;margin-bottom:12px}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sky);color:var(--skyInk)}
+.sub{margin:8px 0 0;opacity:.85}
+
+/* Números principais */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.stat b{display:block;font:700 clamp(30px,5vw,42px)/1.05 Outfit,sans-serif}
+.stat span{font-size:14px;opacity:.85}
+.stat.hot b{color:light-dark(#10223a,#ffb27a)}
+
+/* Barra de progresso até a meta */
+.goal{margin-top:20px;background:rgba(255,255,255,.35);border-radius:99px;height:14px;overflow:hidden}
+.goal i{display:block;height:100%;background:var(--acc);border-radius:99px;width:0;transition:width .4s}
+.goalTxt{font-size:14px;margin-top:6px}
+
+/* Formulário */
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;align-items:end}
+label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
+input{font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:10px;cursor:pointer;background:var(--ink);color:var(--bg)}
+button.acc{background:var(--acc);color:#1a0d00}
+button.ghost{background:transparent;color:var(--soft);border:1px solid var(--line)}
+.wide{grid-column:1/-1}
+
+/* Lembrete */
+.remind{background:light-dark(#fff1e6,#3a2110);border-left:4px solid var(--acc);padding:12px 16px;border-radius:8px;margin-bottom:16px;display:none}
+
+/* Gráficos */
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.panel{background:var(--card);border-radius:16px;padding:18px}
+svg{width:100%;height:220px;display:block}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:40px 1fr 70px;gap:8px;align-items:center;font-size:14px}
+.bar div{background:var(--line);border-radius:6px;height:18px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sky)}
+.bar.now i{background:var(--acc)}
+.bar em{font-style:normal;text-align:right;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.file{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:10px;font:600 16px Inter,sans-serif;color:var(--soft);cursor:pointer}
+.file input{display:none}
+.empty{color:var(--soft);padding:30px 0;text-align:center}
+
+/* Histórico */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--soft);font-weight:500}
+td button{min-height:36px;padding:0 10px;font-size:14px}
+.status{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.goal i{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- ===== Topo: resumo da evolução ===== -->
+<header class="top band"><div class="wrap">
+  <h1>Minha evolução</h1>
+  <p class="sub" id="headline">Registre seu primeiro peso para começar.</p>
+  <div class="stats">
+    <div class="stat"><b id="sNow">–</b><span>peso atual (kg)</span></div>
+    <div class="stat hot"><b id="sLost">–</b><span>kg perdidos desde o início</span></div>
+    <div class="stat"><b id="sKm">0</b><span id="sKmLbl">km corridos este ano</span></div>
+    <div class="stat"><b id="sImc">–</b><span>IMC</span></div>
+  </div>
+  <div class="goal"><i id="goalBar"></i></div>
+  <div class="goalTxt" id="goalTxt">Defina sua meta lá embaixo.</div>
+</div></header>
+
+<!-- ===== Novo registro ===== -->
+<section class="band"><div class="wrap">
+  <div class="remind" id="remind"></div>
+  <h2>Novo registro</h2>
+  <form id="fEntry">
+    <label>Data<input type="date" id="fDate" required></label>
+    <label>Peso (kg)<input type="number" id="fWeight" step="0.1" min="20" max="400" inputmode="decimal" placeholder="ex.: 82,4"></label>
+    <label>Corrida (km)<input type="number" id="fKm" step="0.01" min="0" max="200" inputmode="decimal" placeholder="ex.: 5"></label>
+    <label>Tempo (min)<input type="number" id="fMin" step="1" min="0" max="1000" inputmode="numeric" placeholder="ex.: 32"></label>
+    <label class="wide">Observação<input type="text" id="fNote" maxlength="140" placeholder="como foi o dia, treino, alimentação…"></label>
+    <button class="acc" type="submit">Salvar registro</button>
+  </form>
+  <p class="status" id="status">Carregando seus dados…</p>
+</div></section>
+
+<!-- ===== Gráficos ===== -->
+<section class="band" style="padding-top:0"><div class="wrap charts">
+  <div class="panel">
+    <h2>Peso ao longo do tempo</h2>
+    <svg id="chart" role="img" aria-label="Gráfico do peso"></svg>
+  </div>
+  <div class="panel">
+    <h2 id="barsTitle">Km por mês</h2>
+    <div class="bars" id="bars"></div>
+  </div>
+</div></section>
+
+<!-- ===== Meta e histórico ===== -->
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Minha meta</h2>
+  <form id="fGoal">
+    <label>Peso desejado (kg)<input type="number" id="gWeight" step="0.1" min="20" max="400" inputmode="decimal"></label>
+    <label>Altura (cm)<input type="number" id="gHeight" step="1" min="100" max="250" inputmode="numeric"></label>
+    <label>Meta de km no ano<input type="number" id="gKm" step="1" min="0" max="20000" inputmode="numeric"></label>
+    <label>Lembrar se ficar sem registro por (dias)<input type="number" id="gDays" step="1" min="1" max="30" value="3"></label>
+    <button type="submit">Salvar meta</button>
+  </form>
+
+  <h2 style="margin-top:36px">Notificações e backup</h2>
+  <div class="tools">
+    <button type="button" class="acc" id="bNotif">Ativar lembretes</button>
+    <button type="button" class="ghost" id="bTest">Testar notificação</button>
+    <button type="button" class="ghost" id="bExport">Baixar backup</button>
+    <label class="ghost file" for="fImport">Restaurar backup<input type="file" id="fImport" accept="application/json,.json"></label>
+  </div>
+  <p class="status" id="notifStatus"></p>
+
+  <h2 style="margin-top:36px">Histórico</h2>
+  <div id="histWrap"></div>
+</div></section>
+
+<script>
+{
+/* ============================================================
+   COMO O APP FUNCIONA (resumo para estudar):
+   1. "entries" é a lista de registros: {id, date, weight, km, min, note}
+   2. "cfg" guarda a meta: {goal, height, kmGoal, days}
+   3. Os dados ficam salvos no próprio celular (localStorage).
+      Use "Baixar backup" de vez em quando para não perder nada.
+   5. O arquivo sw.js (service worker) faz o app funcionar offline
+      e mostra as notificações de lembrete.
+   4. Toda vez que algo muda, a função render() redesenha a tela.
+   ============================================================ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
+const fmt = (n, d = 1) => n == null ? '–' : n.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+
+// Data de hoje no fuso local (não usar toISOString, que usa UTC)
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+// "2026-12-21" -> Date local (evita o bug de fuso)
+const parseDay = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const brDate = s => parseDay(s).toLocaleDateString('pt-BR');
+
+let entries = [];
+let cfg = {goal: null, height: null, kmGoal: null, days: 3};
+let store = null; // camada de armazenamento (db ou navegador)
+
+/* ---------- Armazenamento local (reserva) ---------- */
+const local = {
+  name: 'este aparelho',
+  async load() {
+    try { return { entries: JSON.parse(localStorage.getItem('evo.entries') || '[]'), cfg: JSON.parse(localStorage.getItem('evo.cfg') || 'null') }; }
+    catch { return { entries: [], cfg: null }; }
+  },
+  async saveEntry() { localStorage.setItem('evo.entries', JSON.stringify(entries)); shareWithSW(); },
+  async removeEntry() { localStorage.setItem('evo.entries', JSON.stringify(entries)); shareWithSW(); },
+  async saveCfg() { localStorage.setItem('evo.cfg', JSON.stringify(cfg)); shareWithSW(); }
+};
+
+/* O service worker não enxerga o localStorage. Por isso guardamos
+   a data do último registro num "cache", que ele consegue ler. */
+async function shareWithSW() {
+  try {
+    const c = await caches.open('evo-info');
+    await c.put('info', new Response(JSON.stringify({ last: calc().sorted.at(-1)?.date || null, days: cfg.days || 3 })));
+  } catch {}
+};
+
+/* ---------- Cálculos ---------- */
+function calc() {
+  const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
+  const weights = sorted.filter(e => e.weight != null);
+  const first = weights[0]?.weight ?? null;
+  const now = weights.at(-1)?.weight ?? null;
+  const year = new Date().getFullYear();
+  const monthKm = Array(12).fill(0);
+  let kmYear = 0;
+  for (const e of sorted) if (e.km && parseDay(e.date).getFullYear() === year) { monthKm[parseDay(e.date).getMonth()] += e.km; kmYear += e.km; }
+  const imc = now && cfg.height ? now / ((cfg.height / 100) ** 2) : null;
+  const last = sorted.at(-1)?.date;
+  const daysSince = last ? Math.round((parseDay(today()) - parseDay(last)) / 864e5) : null;
+  return { sorted, weights, first, now, monthKm, kmYear, imc, year, daysSince };
+}
+
+/* ---------- Desenho da tela ---------- */
+function render() {
+  const c = calc();
+
+  // Números do topo
+  $('sNow').textContent = fmt(c.now);
+  $('sLost').textContent = c.first != null && c.now != null ? fmt(c.first - c.now) : '–';
+  $('sKm').textContent = fmt(c.kmYear, c.kmYear % 1 ? 1 : 0);
+  $('sKmLbl').textContent = cfg.kmGoal ? `km em ${c.year} (meta ${cfg.kmGoal})` : `km corridos em ${c.year}`;
+  $('sImc').textContent = fmt(c.imc);
+  $('headline').textContent = c.weights.length
+    ? `${c.weights.length} pesagens e ${c.sorted.filter(e => e.km).length} corridas registradas.`
+    : 'Registre seu primeiro peso para começar.';
+
+  // Barra da meta de peso
+  if (cfg.goal && c.first != null && c.now != null && c.first !== cfg.goal) {
+    const p = Math.max(0, Math.min(100, (c.first - c.now) / (c.first - cfg.goal) * 100));
+    $('goalBar').style.width = p + '%';
+    const falta = c.now - cfg.goal;
+    $('goalTxt').textContent = falta > 0 ? `${Math.round(p)}% do caminho: faltam ${fmt(falta)} kg para ${fmt(cfg.goal)} kg.` : `Meta de ${fmt(cfg.goal)} kg alcançada!`;
+  } else {
+    $('goalBar').style.width = '0';
+    $('goalTxt').textContent = cfg.goal ? `Meta: ${fmt(cfg.goal)} kg.` : 'Defina sua meta lá embaixo.';
+  }
+
+  // Lembrete dentro do app
+  const r = $('remind');
+  if (c.daysSince != null && c.daysSince >= (cfg.days || 3)) {
+    r.style.display = 'block';
+    r.textContent = `Já faz ${c.daysSince} dias sem registro. Que tal se pesar ou lançar a corrida de hoje?`;
+  } else r.style.display = 'none';
+
+  // Barras de km por mês
+  const max = Math.max(...c.monthKm, 1);
+  const mNow = new Date().getMonth();
+  $('barsTitle').textContent = `Km por mês em ${c.year}`;
+  $('bars').innerHTML = c.monthKm.map((k, i) =>
+    `<div class="bar${i === mNow ? ' now' : ''}"><span>${MESES[i]}</span><div><i style="width:${k / max * 100}%"></i></div><em>${fmt(k, 1)} km</em></div>`).join('');
+
+  drawChart();
+
+  // Histórico (mais recente primeiro)
+  const rows = [...c.sorted].reverse();
+  $('histWrap').innerHTML = rows.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Peso</th><th>Corrida</th><th>Ritmo</th><th>Observação</th><th></th></tr></thead><tbody>${
+    rows.map(e => `<tr><td>${brDate(e.date)}</td><td>${e.weight != null ? fmt(e.weight) + ' kg' : ''}</td><td>${e.km ? fmt(e.km, 2) + ' km' : ''}${e.min ? ' em ' + esc(e.min) + ' min' : ''}</td><td>${e.km && e.min ? pace(e.min / e.km) + ' /km' : ''}</td><td>${esc(e.note)}</td><td><button class="ghost" data-del="${esc(e.id)}">Apagar</button></td></tr>`).join('')
+  }</tbody></table></div>` : '<p class="empty">Nenhum registro ainda. Seu histórico aparece aqui.</p>';
+}
+
+// Ritmo em minutos por km (ex.: 6:24)
+const pace = m => `${Math.floor(m)}:${String(Math.round((m % 1) * 60)).padStart(2, '0')}`;
+
+/* ---------- Gráfico de peso (SVG desenhado na mão) ---------- */
+const svg = $('chart');
+function drawChart() {
+  const pts = calc().weights;
+  const W = svg.clientWidth || 400, H = 220, P = {l: 40, r: 12, t: 14, b: 26};
+  if (pts.length < 2) { svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">Registre 2 pesagens para ver o gráfico</text>`; return; }
+  const ws = pts.map(p => p.weight).concat(cfg.goal ? [cfg.goal] : []);
+  const lo = Math.floor(Math.min(...ws) - 1), hi = Math.ceil(Math.max(...ws) + 1);
+  const t0 = parseDay(pts[0].date), t1 = parseDay(pts.at(-1).date), span = (t1 - t0) || 1;
+  const x = d => P.l + (parseDay(d) - t0) / span * (W - P.l - P.r);
+  const y = w => P.t + (hi - w) / (hi - lo) * (H - P.t - P.b);
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)},${y(p.weight).toFixed(1)}`).join('');
+  const ticks = [lo, Math.round((lo + hi) / 2), hi];
+  svg.innerHTML =
+    ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${P.l - 6}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="var(--soft)">${t}</text>`).join('') +
+    (cfg.goal ? `<line x1="${P.l}" x2="${W - P.r}" y1="${y(cfg.goal)}" y2="${y(cfg.goal)}" stroke="var(--acc)" stroke-dasharray="5 4"/><text x="${W - P.r}" y="${y(cfg.goal) - 6}" text-anchor="end" font-size="12" fill="var(--acc)">meta ${fmt(cfg.goal)}</text>` : '') +
+    `<path d="${line}" fill="none" stroke="var(--sky)" stroke-width="3" stroke-linejoin="round"/>` +
+    pts.map(p => `<circle cx="${x(p.date)}" cy="${y(p.weight)}" r="3.5" fill="var(--sky)"/>`).join('') +
+    `<text x="${P.l}" y="${H - 6}" font-size="12" fill="var(--soft)">${brDate(pts[0].date)}</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end" font-size="12" fill="var(--soft)">${brDate(pts.at(-1).date)}</text>`;
+}
+const chartObserver = new ResizeObserver(drawChart);
+chartObserver.observe(svg);
+
+/* ---------- Ações do usuário ---------- */
+$('fDate').value = today();
+
+$('fEntry').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const e = {
+    id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    date: $('fDate').value || today(),
+    weight: num($('fWeight').value),
+    km: num($('fKm').value),
+    min: num($('fMin').value),
+    note: $('fNote').value.trim(),
+    saved: Date.now()
+  };
+  if (e.weight == null && !e.km) { $('status').textContent = 'Preencha o peso ou a corrida.'; return; }
+  entries.push(e);
+  render();
+  ['fWeight', 'fKm', 'fMin', 'fNote'].forEach(id => $(id).value = '');
+  $('fDate').value = today();
+  try { await store.saveEntry(e); $('status').textContent = 'Registro salvo.'; }
+  catch { $('status').textContent = 'Não consegui salvar agora. Tente de novo.'; }
+});
+
+$('fGoal').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  cfg = { goal: num($('gWeight').value), height: num($('gHeight').value), kmGoal: num($('gKm').value), days: num($('gDays').value) || 3 };
+  render();
+  try { await store.saveCfg(); $('status').textContent = 'Meta salva.'; }
+  catch { $('status').textContent = 'Não consegui salvar a meta agora.'; }
+});
+
+$('histWrap').addEventListener('click', async ev => {
+  const id = ev.target.closest('[data-del]')?.dataset.del;
+  if (!id) return;
+  const b = ev.target;
+  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Confirmar'; return; } // pede confirmação no próprio botão
+  entries = entries.filter(e => e.id !== id);
+  render();
+  try { await store.removeEntry(id); } catch { $('status').textContent = 'Não consegui apagar agora.'; }
+});
+
+function fillGoalForm() {
+  $('gWeight').value = cfg.goal ?? '';
+  $('gHeight').value = cfg.height ?? '';
+  $('gKm').value = cfg.kmGoal ?? '';
+  $('gDays').value = cfg.days ?? 3;
+}
+
+/* ---------- Notificações ---------- */
+let swReg = null;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(r => { swReg = r; notifInfo(); }).catch(() => {});
+
+function notifInfo(msg) {
+  const ok = 'Notification' in window;
+  const st = ok ? Notification.permission : 'indisponível';
+  $('notifStatus').textContent = msg || (st === 'granted' ? 'Lembretes ativados. Você recebe um aviso quando passar dos dias sem registro definidos na meta.'
+    : st === 'denied' ? 'Notificações bloqueadas. Libere nas configurações do navegador para este site.'
+    : ok ? 'Toque em "Ativar lembretes" para receber avisos no celular.' : 'Este navegador não mostra notificações.');
+  $('bNotif').style.display = st === 'granted' ? 'none' : '';
+}
+
+$('bNotif').addEventListener('click', async () => {
+  if (!('Notification' in window)) return notifInfo();
+  const p = await Notification.requestPermission();
+  if (p === 'granted') {
+    // Pede ao Chrome para acordar o app de tempos em tempos (cerca de 1x por dia)
+    try { await swReg?.periodicSync?.register('lembrete', { minInterval: 12 * 60 * 60 * 1000 }); } catch {}
+  }
+  notifInfo();
+});
+
+$('bTest').addEventListener('click', async () => {
+  if (window.Notification?.permission !== 'granted') return notifInfo('Ative os lembretes primeiro.');
+  (swReg || await navigator.serviceWorker.ready).showNotification('Minha evolução', { body: 'Assim vão chegar seus lembretes!', icon: 'icon-192.png', badge: 'icon-192.png' });
+});
+
+// Ao abrir o app: se estiver atrasado, avisa (no máximo 1x por dia)
+function checkOverdue() {
+  const d = calc().daysSince;
+  if (d == null || d < (cfg.days || 3) || window.Notification?.permission !== 'granted') return;
+  if (localStorage.getItem('evo.notified') === today()) return;
+  localStorage.setItem('evo.notified', today());
+  navigator.serviceWorker?.ready.then(r => r.showNotification('Minha evolução', { body: `Já faz ${d} dias sem registro. Bora lançar o de hoje?`, icon: 'icon-192.png' }));
+}
+
+/* ---------- Backup (os dados moram só neste aparelho) ---------- */
+$('bExport').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify({ entries, cfg }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `minha-evolucao-${today()}.json`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+$('fImport').addEventListener('change', async ev => {
+  const f = ev.target.files[0];
+  if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!Array.isArray(d.entries)) throw 0;
+    const ids = new Set(entries.map(e => e.id));
+    entries = entries.concat(d.entries.filter(e => e && e.id && e.date && !ids.has(e.id)));
+    if (d.cfg) cfg = { ...cfg, ...d.cfg };
+    await store.saveEntry(); await store.saveCfg();
+    fillGoalForm(); render();
+    notifInfo('Backup restaurado.');
+  } catch { notifInfo('Esse arquivo não parece um backup do app.'); }
+  ev.target.value = '';
+});
+
+/* ---------- Início: carrega os dados ---------- */
+render();
+(async () => {
+    store = local;
+  try {
+    const d = await store.load();
+    entries = d.entries || [];
+    if (d.cfg) cfg = { ...cfg, ...d.cfg };
+    $('status').textContent = 'Dados salvos neste aparelho.';
+    shareWithSW();
+  } catch { $('status').textContent = 'Não consegui carregar os dados. Recarregue a página.'; }
+  fillGoalForm();
+  render();
+  checkOverdue();
+})();
+notifInfo();
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "Minha evolução",
+  "short_name": "Evolução",
+  "description": "Acompanhe seu peso e suas corridas ao longo do ano.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4fb3e8",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

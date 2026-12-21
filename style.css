@@ -130,3 +130,14 @@ dialog::backdrop{background:rgba(0,0,0,.7)}
 dialog p{margin:0 0 16px}
 dialog .tools{justify-content:flex-end}
 @media(prefers-reduced-motion:reduce){.goal i{transition:none}}
+
+/* ===== Ficha de treino ===== */
+.ex{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.ex:last-child{border-bottom:0}
+.exchk{display:flex !important;gap:12px;align-items:flex-start;color:var(--ink);cursor:pointer;flex:1}
+.exchk input{width:22px;height:22px;min-height:0;margin-top:2px;accent-color:var(--ok);flex:none}
+.exchk b{display:block;font-weight:600}
+.exchk em{font-style:normal;font-size:14px;color:var(--soft)}
+.ex.feito b{color:var(--ok);text-decoration:line-through}
+.carga{display:flex !important;align-items:center;gap:6px;flex:none}
+.carga input{width:76px;text-align:right}

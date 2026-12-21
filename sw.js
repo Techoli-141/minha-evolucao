@@ -2,8 +2,8 @@
    - Guarda os arquivos do app para ele abrir mesmo sem internet.
    - Quando o Chrome acorda o app (periodic sync), confere se você
      está há muitos dias sem registro e mostra uma notificação. */
-const VERSAO = 'evo-v3';
-const ARQUIVOS = ['./', 'index.html', 'style.css', 'js/core.js', 'js/saude.js', 'js/desafios.js', 'js/metas.js', 'js/financeiro.js', 'js/app.js',
+const VERSAO = 'evo-v4';
+const ARQUIVOS = ['./', 'index.html', 'style.css', 'js/core.js', 'js/treino.js', 'js/saude.js', 'js/desafios.js', 'js/metas.js', 'js/financeiro.js', 'js/app.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {

@@ -8,6 +8,7 @@ const DIETA = { ok: 'Dentro', parcial: 'Parcial', fora: 'Fora' };
 const pace = m => { let mm = Math.floor(m), ss = Math.round((m - mm) * 60); if (ss === 60) { mm++; ss = 0; } return `${mm}:${String(ss).padStart(2, '0')}`; };
 
 function render() {
+  window.renderTreino?.();
   const list = sortedEntries();
   const days = byDay(list);
   const t = today();

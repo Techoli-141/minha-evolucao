@@ -38,7 +38,7 @@ const mondayOf = s => addDays(s, -((parseDay(s).getDay() + 6) % 7)); // semana c
 
 /* ---------- Estado ---------- */
 const PADRAO = { start: 90, startDate: '2026-12-21', goal: 80, deadline: '2027-02-28', height: null, days: 2,
-                 kcalAlvo: null, protAlvo: null, carbAlvo: null, fatAlvo: null };
+                 kcalAlvo: 2100, protAlvo: null, carbAlvo: null, fatAlvo: null };
 let entries = [];
 let cfg = { ...PADRAO };
 let metas = [];
@@ -54,6 +54,7 @@ const store = {
     const saved = read('evo.cfg', null);
     if (saved) cfg = { ...PADRAO, ...Object.fromEntries(Object.entries(saved).filter(([k, v]) => v != null && k in PADRAO)) };
     if (!saved?.deadline) cfg.goal = PADRAO.goal; // meta da 1ª versão: assume o desafio
+    if (saved && !('kcalAlvo' in saved)) cfg.kcalAlvo = PADRAO.kcalAlvo; // meta de 2.100 kcal por dia
     metas = read('evo.metas', []);
     fin = read('evo.fin', []);
   },

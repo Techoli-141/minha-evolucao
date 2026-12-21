@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minha evolução</title>
-<meta name="theme-color" content="#4fb3e8">
+<meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -12,72 +12,101 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ===== Cores e tema (claro e escuro) ===== */
-:root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0b1726);
-  --ink:light-dark(#10223a,#e8eef6);
-  --soft:light-dark(#5a6b80,#9fb0c4);
-  --sky:light-dark(#4fb3e8,#16466b);
-  --skyInk:light-dark(#0b2236,#ffffff);
-  --card:light-dark(#f1f6fa,#12233a);
-  --line:light-dark(#d9e3ec,#22354f);
-  --acc:#ff7a1a}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;
+  --bg:#000000;
+  --ink:#f2f4f7;
+  --soft:#9aa4b2;
+  --sky:#4fb3e8;
+  --top:#0b0d10;
+  --card:#111418;
+  --line:#262b33;
+  --acc:#ff7a1a;
+  --ok:#4fd18b;
+  --bad:#ff7a6b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Outfit,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
 h1{font-size:clamp(32px,6vw,48px)}
 h2{font-size:22px;margin-bottom:12px}
+h3{font-size:17px;margin-bottom:8px}
 .band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.top{background:var(--sky);color:var(--skyInk)}
-.sub{margin:8px 0 0;opacity:.85}
+.top{background:var(--top);color:var(--ink);border-bottom:1px solid var(--line)}
+.top h1{color:var(--sky)}
+.sub{margin:8px 0 0;font-size:18px}
+.sub b{font-family:Outfit,sans-serif}
 
 /* Números principais */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:22px}
 .stat b{display:block;font:700 clamp(30px,5vw,42px)/1.05 Outfit,sans-serif}
-.stat span{font-size:14px;opacity:.85}
-.stat.hot b{color:light-dark(#10223a,#ffb27a)}
+.stat span{font-size:14px;color:var(--soft)}
 
 /* Barra de progresso até a meta */
-.goal{margin-top:20px;background:rgba(255,255,255,.35);border-radius:99px;height:14px;overflow:hidden}
+.goal{margin-top:20px;background:var(--line);border-radius:99px;height:14px;overflow:hidden}
 .goal i{display:block;height:100%;background:var(--acc);border-radius:99px;width:0;transition:width .4s}
-.goalTxt{font-size:14px;margin-top:6px}
+.goalTxt{font-size:15px;margin-top:6px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:600;font-size:14px;background:var(--sky);color:#000}
 
-/* Formulário */
+/* Formulários */
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;align-items:end}
+fieldset{grid-column:1/-1;border:1px solid var(--line);border-radius:14px;padding:12px 14px 14px;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;align-items:end}
+legend{font:700 16px Outfit,sans-serif;padding:0 6px}
 label{display:grid;gap:4px;font-size:14px;color:var(--soft)}
-input{font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
-input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font:16px Inter,sans-serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
 button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;border-radius:10px;cursor:pointer;background:var(--ink);color:var(--bg)}
 button.acc{background:var(--acc);color:#1a0d00}
 button.ghost{background:transparent;color:var(--soft);border:1px solid var(--line)}
 .wide{grid-column:1/-1}
 
+/* Botões de escolha da dieta */
+.seg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:block}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;color:var(--ink);cursor:pointer}
+.seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
 /* Lembrete */
-.remind{background:light-dark(#fff1e6,#3a2110);border-left:4px solid var(--acc);padding:12px 16px;border-radius:8px;margin-bottom:16px;display:none}
+.remind{background:#2a1608;border-left:4px solid var(--acc);padding:12px 16px;border-radius:8px;margin-bottom:16px;display:none}
+
+/* Semana */
+.week{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.box{background:var(--card);border-radius:16px;padding:16px}
+.box b{display:block;font:700 34px/1.05 Outfit,sans-serif}
+.box span{font-size:14px;color:var(--soft)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.day{background:var(--card);border-radius:12px;padding:8px 4px;text-align:center;font-size:13px}
+.day b{display:block;font:600 13px Inter,sans-serif;color:var(--soft)}
+.day i{display:block;width:14px;height:14px;border-radius:50%;margin:6px auto 2px;background:var(--line)}
+.day i.ok{background:var(--ok)}.day i.parcial{background:var(--acc)}.day i.fora{background:var(--bad)}
+.day.hoje{outline:2px solid var(--acc)}
 
 /* Gráficos */
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
 .panel{background:var(--card);border-radius:16px;padding:18px}
-svg{width:100%;height:220px;display:block}
+svg{width:100%;height:240px;display:block}
+.key{font-size:13px;color:var(--soft);margin-top:6px}
 .bars{display:grid;gap:6px}
 .bar{display:grid;grid-template-columns:40px 1fr 70px;gap:8px;align-items:center;font-size:14px}
 .bar div{background:var(--line);border-radius:6px;height:18px;overflow:hidden}
 .bar i{display:block;height:100%;background:var(--sky)}
 .bar.now i{background:var(--acc)}
 .bar em{font-style:normal;text-align:right;color:var(--soft)}
-.tools{display:flex;flex-wrap:wrap;gap:10px}
-.file{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:10px;font:600 16px Inter,sans-serif;color:var(--soft);cursor:pointer}
-.file input{display:none}
 .empty{color:var(--soft);padding:30px 0;text-align:center}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.file{display:inline-flex !important;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:10px;font:600 16px Inter,sans-serif;color:var(--soft);cursor:pointer}
+.file input{display:none}
 
-/* Histórico */
+/* Tabelas */
+.scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:14px;color:var(--soft);font-weight:500}
 td button{min-height:36px;padding:0 10px;font-size:14px}
+tr.atual td{background:#1a1208}
 .status{font-size:14px;color:var(--soft);margin-top:8px}
+.up{color:var(--bad)}.down{color:var(--ok)}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){.goal i{transition:none}}
 </style>
@@ -85,40 +114,83 @@ td button{min-height:36px;padding:0 10px;font-size:14px}
 </head>
 <body>
 
-<!-- ===== Topo: resumo da evolução ===== -->
+<!-- ===== Topo: o desafio ===== -->
 <header class="top band"><div class="wrap">
-  <h1>Minha evolução</h1>
-  <p class="sub" id="headline">Registre seu primeiro peso para começar.</p>
+  <h1 id="title">Desafio: 80 kg</h1>
+  <p class="sub" id="headline">Carregando…</p>
   <div class="stats">
     <div class="stat"><b id="sNow">–</b><span>peso atual (kg)</span></div>
-    <div class="stat hot"><b id="sLost">–</b><span>kg perdidos desde o início</span></div>
-    <div class="stat"><b id="sKm">0</b><span id="sKmLbl">km corridos este ano</span></div>
-    <div class="stat"><b id="sImc">–</b><span>IMC</span></div>
+    <div class="stat"><b id="sLeft">–</b><span>kg até a meta</span></div>
+    <div class="stat"><b id="sPace">–</b><span>kg por semana necessários</span></div>
+    <div class="stat"><b id="sWaist">–</b><span id="sWaistLbl">cintura (cm)</span></div>
   </div>
   <div class="goal"><i id="goalBar"></i></div>
-  <div class="goalTxt" id="goalTxt">Defina sua meta lá embaixo.</div>
+  <div class="goalTxt" id="goalTxt"></div>
 </div></header>
 
-<!-- ===== Novo registro ===== -->
+<!-- ===== Registro do dia ===== -->
 <section class="band"><div class="wrap">
   <div class="remind" id="remind"></div>
-  <h2>Novo registro</h2>
+  <h2>Registrar</h2>
   <form id="fEntry">
     <label>Data<input type="date" id="fDate" required></label>
-    <label>Peso (kg)<input type="number" id="fWeight" step="0.1" min="20" max="400" inputmode="decimal" placeholder="ex.: 82,4"></label>
-    <label>Corrida (km)<input type="number" id="fKm" step="0.01" min="0" max="200" inputmode="decimal" placeholder="ex.: 5"></label>
-    <label>Tempo (min)<input type="number" id="fMin" step="1" min="0" max="1000" inputmode="numeric" placeholder="ex.: 32"></label>
-    <label class="wide">Observação<input type="text" id="fNote" maxlength="140" placeholder="como foi o dia, treino, alimentação…"></label>
+    <label>Peso (kg)<input type="number" id="fWeight" step="0.1" min="20" max="400" inputmode="decimal" placeholder="ex.: 89,4"></label>
+    <label>Cintura (cm)<input type="number" id="fWaist" step="0.5" min="40" max="200" inputmode="decimal" placeholder="na altura do umbigo"></label>
+
+    <fieldset>
+      <legend>Dieta</legend>
+      <div class="seg" role="radiogroup" aria-label="Como foi a dieta">
+        <label><input type="radio" name="diet" id="dOk" value="ok"><span>Dentro</span></label>
+        <label><input type="radio" name="diet" id="dPar" value="parcial"><span>Parcial</span></label>
+        <label><input type="radio" name="diet" id="dFora" value="fora"><span>Fora</span></label>
+        <label><input type="radio" name="diet" id="dNone" value="" checked><span>Não registrar</span></label>
+      </div>
+      <label>Calorias (opcional)<input type="number" id="fKcal" step="10" min="0" max="10000" inputmode="numeric" placeholder="ex.: 1900"></label>
+      <label>Água (litros)<input type="number" id="fWater" step="0.1" min="0" max="15" inputmode="decimal" placeholder="ex.: 3"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Treino</legend>
+      <label>Tipo<select id="fTrain">
+        <option value="">Nenhum</option>
+        <option>Musculação</option>
+        <option>Abdômen / core</option>
+        <option>Funcional / HIIT</option>
+        <option>Outro</option>
+      </select></label>
+      <label>Duração (min)<input type="number" id="fTrainMin" step="5" min="0" max="600" inputmode="numeric" placeholder="ex.: 60"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Corrida</legend>
+      <label>Distância (km)<input type="number" id="fKm" step="0.01" min="0" max="200" inputmode="decimal" placeholder="ex.: 5"></label>
+      <label>Tempo (min)<input type="number" id="fMin" step="1" min="0" max="1000" inputmode="numeric" placeholder="ex.: 32"></label>
+    </fieldset>
+
+    <label class="wide">Observação<input type="text" id="fNote" maxlength="200" placeholder="como você se sentiu, o que comeu fora, sono…"></label>
     <button class="acc" type="submit">Salvar registro</button>
   </form>
   <p class="status" id="status">Carregando seus dados…</p>
 </div></section>
 
+<!-- ===== Esta semana ===== -->
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Esta semana</h2>
+  <div class="week">
+    <div class="box"><b id="wDiet">0/7</b><span>dias com dieta dentro</span></div>
+    <div class="box"><b id="wTrain">0</b><span>treinos</span></div>
+    <div class="box"><b id="wKm">0</b><span>km corridos</span></div>
+    <div class="box"><b id="wDelta">–</b><span>variação do peso na semana</span></div>
+  </div>
+  <div class="days" id="days"></div>
+</div></section>
+
 <!-- ===== Gráficos ===== -->
 <section class="band" style="padding-top:0"><div class="wrap charts">
   <div class="panel">
-    <h2>Peso ao longo do tempo</h2>
-    <svg id="chart" role="img" aria-label="Gráfico do peso"></svg>
+    <h2>Peso real × plano</h2>
+    <svg id="chart" role="img" aria-label="Gráfico do peso comparado ao plano"></svg>
+    <p class="key">Linha azul: seu peso. Tracejado laranja: o plano até a meta.</p>
   </div>
   <div class="panel">
     <h2 id="barsTitle">Km por mês</h2>
@@ -126,14 +198,22 @@ td button{min-height:36px;padding:0 10px;font-size:14px}
   </div>
 </div></section>
 
-<!-- ===== Meta e histórico ===== -->
+<!-- ===== Semanas do desafio ===== -->
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Semanas do desafio</h2>
+  <div id="weeksWrap"></div>
+</div></section>
+
+<!-- ===== Meta, backup e histórico ===== -->
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>Minha meta</h2>
   <form id="fGoal">
+    <label>Peso inicial (kg)<input type="number" id="gStart" step="0.1" min="20" max="400" inputmode="decimal"></label>
+    <label>Data de início<input type="date" id="gStartDate"></label>
     <label>Peso desejado (kg)<input type="number" id="gWeight" step="0.1" min="20" max="400" inputmode="decimal"></label>
+    <label>Data limite<input type="date" id="gEnd"></label>
     <label>Altura (cm)<input type="number" id="gHeight" step="1" min="100" max="250" inputmode="numeric"></label>
-    <label>Meta de km no ano<input type="number" id="gKm" step="1" min="0" max="20000" inputmode="numeric"></label>
-    <label>Lembrar se ficar sem registro por (dias)<input type="number" id="gDays" step="1" min="1" max="30" value="3"></label>
+    <label>Lembrar se ficar sem registro por (dias)<input type="number" id="gDays" step="1" min="1" max="30"></label>
     <button type="submit">Salvar meta</button>
   </form>
 
@@ -142,7 +222,7 @@ td button{min-height:36px;padding:0 10px;font-size:14px}
     <button type="button" class="acc" id="bNotif">Ativar lembretes</button>
     <button type="button" class="ghost" id="bTest">Testar notificação</button>
     <button type="button" class="ghost" id="bExport">Baixar backup</button>
-    <label class="ghost file" for="fImport">Restaurar backup<input type="file" id="fImport" accept="application/json,.json"></label>
+    <label class="file" for="fImport">Restaurar backup<input type="file" id="fImport" accept="application/json,.json"></label>
   </div>
   <p class="status" id="notifStatus"></p>
 
@@ -154,13 +234,15 @@ td button{min-height:36px;padding:0 10px;font-size:14px}
 {
 /* ============================================================
    COMO O APP FUNCIONA (resumo para estudar):
-   1. "entries" é a lista de registros: {id, date, weight, km, min, note}
-   2. "cfg" guarda a meta: {goal, height, kmGoal, days}
+   1. "entries" é a lista de registros. Cada um pode ter:
+      {id, date, weight, waist, diet, kcal, water, train, trainMin, km, min, note}
+   2. "cfg" guarda a meta:
+      {start, startDate, goal, deadline, height, days}
    3. Os dados ficam salvos no próprio celular (localStorage).
       Use "Baixar backup" de vez em quando para não perder nada.
+   4. Toda vez que algo muda, a função render() redesenha a tela.
    5. O arquivo sw.js (service worker) faz o app funcionar offline
       e mostra as notificações de lembrete.
-   4. Toda vez que algo muda, a função render() redesenha a tela.
    ============================================================ */
 
 const $ = id => document.getElementById(id);
@@ -168,27 +250,32 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const num = v => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
 const fmt = (n, d = 1) => n == null ? '–' : n.toLocaleString('pt-BR', {minimumFractionDigits: d, maximumFractionDigits: d});
 const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const SEMANA = ['dom','seg','ter','qua','qui','sex','sáb'];
+const DIETA = { ok: 'Dentro', parcial: 'Parcial', fora: 'Fora' };
 
-// Data de hoje no fuso local (não usar toISOString, que usa UTC)
-const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
-// "2026-12-21" -> Date local (evita o bug de fuso)
+// Datas sempre no fuso local, no formato "2026-12-21"
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today = () => ymd(new Date());
 const parseDay = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const addDays = (s, n) => { const d = parseDay(s); d.setDate(d.getDate() + n); return ymd(d); };
+const diffDays = (a, b) => Math.round((parseDay(b) - parseDay(a)) / 864e5);
 const brDate = s => parseDay(s).toLocaleDateString('pt-BR');
+const brShort = s => parseDay(s).toLocaleDateString('pt-BR', {day: '2-digit', month: '2-digit'});
+
+// Meta padrão: o desafio de 90 kg para 80 kg até o fim de fevereiro
+const PADRAO = { start: 90, startDate: '2026-12-21', goal: 80, deadline: '2027-02-28', height: null, days: 2 };
 
 let entries = [];
-let cfg = {goal: null, height: null, kmGoal: null, days: 3};
-let store = null; // camada de armazenamento (db ou navegador)
+let cfg = { ...PADRAO };
 
-/* ---------- Armazenamento local (reserva) ---------- */
-const local = {
-  name: 'este aparelho',
-  async load() {
+/* ---------- Armazenamento no aparelho ---------- */
+const store = {
+  load() {
     try { return { entries: JSON.parse(localStorage.getItem('evo.entries') || '[]'), cfg: JSON.parse(localStorage.getItem('evo.cfg') || 'null') }; }
     catch { return { entries: [], cfg: null }; }
   },
-  async saveEntry() { localStorage.setItem('evo.entries', JSON.stringify(entries)); shareWithSW(); },
-  async removeEntry() { localStorage.setItem('evo.entries', JSON.stringify(entries)); shareWithSW(); },
-  async saveCfg() { localStorage.setItem('evo.cfg', JSON.stringify(cfg)); shareWithSW(); }
+  saveEntries() { localStorage.setItem('evo.entries', JSON.stringify(entries)); shareWithSW(); },
+  saveCfg() { localStorage.setItem('evo.cfg', JSON.stringify(cfg)); shareWithSW(); }
 };
 
 /* O service worker não enxerga o localStorage. Por isso guardamos
@@ -196,147 +283,250 @@ const local = {
 async function shareWithSW() {
   try {
     const c = await caches.open('evo-info');
-    await c.put('info', new Response(JSON.stringify({ last: calc().sorted.at(-1)?.date || null, days: cfg.days || 3 })));
+    await c.put('info', new Response(JSON.stringify({ last: calc().sorted.at(-1)?.date || null, days: cfg.days || 2 })));
   } catch {}
-};
+}
 
 /* ---------- Cálculos ---------- */
-function calc() {
-  const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date));
-  const weights = sorted.filter(e => e.weight != null);
-  const first = weights[0]?.weight ?? null;
-  const now = weights.at(-1)?.weight ?? null;
-  const year = new Date().getFullYear();
-  const monthKm = Array(12).fill(0);
-  let kmYear = 0;
-  for (const e of sorted) if (e.km && parseDay(e.date).getFullYear() === year) { monthKm[parseDay(e.date).getMonth()] += e.km; kmYear += e.km; }
-  const imc = now && cfg.height ? now / ((cfg.height / 100) ** 2) : null;
-  const last = sorted.at(-1)?.date;
-  const daysSince = last ? Math.round((parseDay(today()) - parseDay(last)) / 864e5) : null;
-  return { sorted, weights, first, now, monthKm, kmYear, imc, year, daysSince };
+// Peso que o plano espera numa data (linha reta do início até a meta)
+function planned(date) {
+  const total = diffDays(cfg.startDate, cfg.deadline) || 1;
+  const t = Math.max(0, Math.min(1, diffDays(cfg.startDate, date) / total));
+  return cfg.start + (cfg.goal - cfg.start) * t;
 }
+
+// Junta os registros de cada dia num resumo só
+function byDay(list) {
+  const m = {};
+  for (const e of list) {
+    const d = m[e.date] ||= { date: e.date, weight: null, waist: null, diet: '', train: 0, km: 0 };
+    if (e.weight != null) d.weight = e.weight; // vale o último lançado no dia
+    if (e.waist != null) d.waist = e.waist;
+    if (e.diet) d.diet = e.diet;
+    if (e.train) d.train++;
+    if (e.km) d.km += e.km;
+  }
+  return m;
+}
+
+function calc() {
+  const sorted = [...entries].sort((a, b) => a.date.localeCompare(b.date) || (a.saved || 0) - (b.saved || 0));
+  const weights = sorted.filter(e => e.weight != null);
+  const waists = sorted.filter(e => e.waist != null);
+  const now = weights.at(-1)?.weight ?? null;
+  const last = sorted.at(-1)?.date;
+  const daysSince = last ? diffDays(last, today()) : null;
+  const days = byDay(sorted);
+  return { sorted, weights, waists, now, daysSince, days };
+}
+
+// Semana começando na segunda-feira
+const mondayOf = s => { const d = parseDay(s); const w = (d.getDay() + 6) % 7; return addDays(s, -w); };
 
 /* ---------- Desenho da tela ---------- */
 function render() {
   const c = calc();
+  const t = today();
+  const left = diffDays(t, cfg.deadline);
+  const cur = c.now ?? cfg.start;
 
-  // Números do topo
+  // Topo
+  $('title').textContent = `Desafio: ${fmt(cfg.goal, cfg.goal % 1 ? 1 : 0)} kg`;
+  $('headline').innerHTML = left >= 0
+    ? `Faltam <b>${left}</b> dias, até ${esc(brDate(cfg.deadline))}.`
+    : `O desafio terminou em ${esc(brDate(cfg.deadline))}.`;
   $('sNow').textContent = fmt(c.now);
-  $('sLost').textContent = c.first != null && c.now != null ? fmt(c.first - c.now) : '–';
-  $('sKm').textContent = fmt(c.kmYear, c.kmYear % 1 ? 1 : 0);
-  $('sKmLbl').textContent = cfg.kmGoal ? `km em ${c.year} (meta ${cfg.kmGoal})` : `km corridos em ${c.year}`;
-  $('sImc').textContent = fmt(c.imc);
-  $('headline').textContent = c.weights.length
-    ? `${c.weights.length} pesagens e ${c.sorted.filter(e => e.km).length} corridas registradas.`
-    : 'Registre seu primeiro peso para começar.';
+  const falta = cur - cfg.goal;
+  $('sLeft').textContent = falta > 0 ? fmt(falta) : '0';
+  const semanas = Math.max(left, 1) / 7;
+  $('sPace').textContent = falta > 0 && left > 0 ? fmt(falta / semanas, 2) : '–';
+  const w0 = c.waists[0]?.waist, w1 = c.waists.at(-1)?.waist;
+  $('sWaist').textContent = w1 != null ? fmt(w1) : '–';
+  $('sWaistLbl').textContent = w0 != null && w1 != null && w0 !== w1 ? `cintura (cm), ${fmt(w0 - w1)} a menos` : 'cintura (cm)';
 
-  // Barra da meta de peso
-  if (cfg.goal && c.first != null && c.now != null && c.first !== cfg.goal) {
-    const p = Math.max(0, Math.min(100, (c.first - c.now) / (c.first - cfg.goal) * 100));
-    $('goalBar').style.width = p + '%';
-    const falta = c.now - cfg.goal;
-    $('goalTxt').textContent = falta > 0 ? `${Math.round(p)}% do caminho: faltam ${fmt(falta)} kg para ${fmt(cfg.goal)} kg.` : `Meta de ${fmt(cfg.goal)} kg alcançada!`;
+  // Barra e situação em relação ao plano
+  const p = Math.max(0, Math.min(100, (cfg.start - cur) / ((cfg.start - cfg.goal) || 1) * 100));
+  $('goalBar').style.width = p + '%';
+  if (c.now == null) {
+    $('goalTxt').textContent = `Plano: de ${fmt(cfg.start)} kg para ${fmt(cfg.goal)} kg. Registre seu peso para acompanhar.`;
+  } else if (falta <= 0) {
+    $('goalTxt').innerHTML = `<span class="pill">Meta alcançada!</span> Agora é manter.`;
   } else {
-    $('goalBar').style.width = '0';
-    $('goalTxt').textContent = cfg.goal ? `Meta: ${fmt(cfg.goal)} kg.` : 'Defina sua meta lá embaixo.';
+    const lastW = c.weights.at(-1);
+    const dif = lastW.weight - planned(lastW.date);
+    const tag = dif <= 0.2 ? 'No ritmo' : dif <= 1 ? 'Um pouco atrás' : 'Atrás do plano';
+    $('goalTxt').innerHTML = `<span class="pill">${tag}</span> ${Math.round(p)}% do caminho. ` +
+      (dif > 0.2 ? `Você está ${esc(fmt(dif))} kg acima do plano para ${esc(brShort(lastW.date))}.` : `O plano para ${esc(brShort(lastW.date))} era ${esc(fmt(planned(lastW.date)))} kg.`);
   }
 
   // Lembrete dentro do app
   const r = $('remind');
-  if (c.daysSince != null && c.daysSince >= (cfg.days || 3)) {
+  if (c.daysSince != null && c.daysSince >= (cfg.days || 2)) {
     r.style.display = 'block';
-    r.textContent = `Já faz ${c.daysSince} dias sem registro. Que tal se pesar ou lançar a corrida de hoje?`;
+    r.textContent = `Já faz ${c.daysSince} dias sem registro. Bora lançar o de hoje?`;
   } else r.style.display = 'none';
 
+  // Esta semana (segunda a domingo)
+  const mon = mondayOf(t);
+  const wk = Array.from({length: 7}, (_, i) => addDays(mon, i));
+  const dd = wk.map(d => c.days[d]);
+  $('wDiet').textContent = `${dd.filter(d => d?.diet === 'ok').length}/7`;
+  $('wTrain').textContent = dd.reduce((s, d) => s + (d?.train || 0), 0);
+  $('wKm').textContent = fmt(dd.reduce((s, d) => s + (d?.km || 0), 0));
+  const before = c.weights.filter(e => e.date < mon).at(-1);
+  const inWeek = c.weights.filter(e => e.date >= mon && e.date <= wk[6]).at(-1);
+  if (before && inWeek) {
+    const dv = inWeek.weight - before.weight;
+    $('wDelta').textContent = (dv > 0 ? '+' : '') + fmt(dv);
+    $('wDelta').className = dv > 0 ? 'up' : 'down';
+  } else { $('wDelta').textContent = '–'; $('wDelta').className = ''; }
+  $('days').innerHTML = wk.map((d, i) => {
+    const x = c.days[d];
+    const marks = [x?.train ? 'treino' : '', x?.km ? fmt(x.km) + ' km' : ''].filter(Boolean).join('<br>');
+    return `<div class="day${d === t ? ' hoje' : ''}"><b>${SEMANA[(i + 1) % 7]}</b><i class="${x?.diet || ''}" title="${x?.diet ? DIETA[x.diet] : 'sem registro de dieta'}"></i>${marks || '&nbsp;'}</div>`;
+  }).join('');
+
   // Barras de km por mês
-  const max = Math.max(...c.monthKm, 1);
+  const year = new Date().getFullYear();
+  const monthKm = Array(12).fill(0);
+  for (const e of c.sorted) if (e.km && parseDay(e.date).getFullYear() === year) monthKm[parseDay(e.date).getMonth()] += e.km;
+  const max = Math.max(...monthKm, 1);
   const mNow = new Date().getMonth();
-  $('barsTitle').textContent = `Km por mês em ${c.year}`;
-  $('bars').innerHTML = c.monthKm.map((k, i) =>
+  $('barsTitle').textContent = `Km por mês em ${year}`;
+  $('bars').innerHTML = monthKm.map((k, i) =>
     `<div class="bar${i === mNow ? ' now' : ''}"><span>${MESES[i]}</span><div><i style="width:${k / max * 100}%"></i></div><em>${fmt(k, 1)} km</em></div>`).join('');
 
   drawChart();
+  renderWeeks(c);
+  renderHistory(c);
+}
 
-  // Histórico (mais recente primeiro)
+/* ---------- Tabela com cada semana do desafio ---------- */
+function renderWeeks(c) {
+  const first = mondayOf(cfg.startDate), t = today();
+  const rows = [];
+  for (let s = first, n = 1; s <= cfg.deadline && n <= 60; s = addDays(s, 7), n++) {
+    const ds = Array.from({length: 7}, (_, i) => addDays(s, i));
+    const dd = ds.map(d => c.days[d]).filter(Boolean);
+    const ws = c.weights.filter(e => e.date >= s && e.date <= ds[6]);
+    const avg = ws.length ? ws.reduce((a, e) => a + e.weight, 0) / ws.length : null;
+    rows.push({ n, s, end: ds[6], atual: t >= s && t <= ds[6], futura: s > t,
+      dieta: dd.filter(d => d.diet === 'ok').length, treinos: dd.reduce((a, d) => a + d.train, 0),
+      km: dd.reduce((a, d) => a + d.km, 0), avg, plano: planned(ds[6] > cfg.deadline ? cfg.deadline : ds[6]) });
+  }
+  $('weeksWrap').innerHTML = `<div class="scroll"><table class="stack"><thead><tr><th>Semana</th><th>Dieta dentro</th><th>Treinos</th><th>Corrida</th><th>Peso médio</th><th>Plano no fim</th></tr></thead><tbody>${
+    rows.map(r => `<tr class="${r.atual ? 'atual' : ''}"><td>${r.n} · ${esc(brShort(r.s))} a ${esc(brShort(r.end))}</td><td>${r.futura ? '' : r.dieta + '/7'}</td><td>${r.futura ? '' : r.treinos}</td><td>${r.futura ? '' : fmt(r.km) + ' km'}</td><td>${r.avg != null ? fmt(r.avg) + ' kg' : ''}</td><td>${fmt(r.plano)} kg</td></tr>`).join('')
+  }</tbody></table></div>`;
+}
+
+/* ---------- Histórico ---------- */
+function renderHistory(c) {
   const rows = [...c.sorted].reverse();
-  $('histWrap').innerHTML = rows.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Peso</th><th>Corrida</th><th>Ritmo</th><th>Observação</th><th></th></tr></thead><tbody>${
-    rows.map(e => `<tr><td>${brDate(e.date)}</td><td>${e.weight != null ? fmt(e.weight) + ' kg' : ''}</td><td>${e.km ? fmt(e.km, 2) + ' km' : ''}${e.min ? ' em ' + esc(e.min) + ' min' : ''}</td><td>${e.km && e.min ? pace(e.min / e.km) + ' /km' : ''}</td><td>${esc(e.note)}</td><td><button class="ghost" data-del="${esc(e.id)}">Apagar</button></td></tr>`).join('')
-  }</tbody></table></div>` : '<p class="empty">Nenhum registro ainda. Seu histórico aparece aqui.</p>';
+  $('histWrap').innerHTML = rows.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Data</th><th>Peso</th><th>Dieta</th><th>Treino</th><th>Corrida</th><th>Observação</th><th></th></tr></thead><tbody>${
+    rows.map(e => `<tr><td>${esc(brDate(e.date))}</td>
+      <td>${e.weight != null ? fmt(e.weight) + ' kg' : ''}${e.waist != null ? ' · cintura ' + fmt(e.waist) : ''}</td>
+      <td>${e.diet ? DIETA[e.diet] || '' : ''}${e.kcal ? ' · ' + esc(e.kcal) + ' kcal' : ''}${e.water ? ' · ' + fmt(e.water) + ' L' : ''}</td>
+      <td>${esc(e.train || '')}${e.trainMin ? ' · ' + esc(e.trainMin) + ' min' : ''}</td>
+      <td>${e.km ? fmt(e.km, 2) + ' km' : ''}${e.km && e.min ? ' · ' + pace(e.min / e.km) + ' /km' : ''}</td>
+      <td>${esc(e.note)}</td><td><button class="ghost" data-del="${esc(e.id)}">Apagar</button></td></tr>`).join('')
+  }</tbody></table></div>` : '<p class="empty">Nenhum registro ainda. Comece pelo seu peso de hoje.</p>';
 }
 
 // Ritmo em minutos por km (ex.: 6:24)
-const pace = m => `${Math.floor(m)}:${String(Math.round((m % 1) * 60)).padStart(2, '0')}`;
+const pace = m => { let mm = Math.floor(m), ss = Math.round((m - mm) * 60); if (ss === 60) { mm++; ss = 0; } return `${mm}:${String(ss).padStart(2, '0')}`; };
 
-/* ---------- Gráfico de peso (SVG desenhado na mão) ---------- */
+/* ---------- Gráfico: peso real × plano ---------- */
 const svg = $('chart');
 function drawChart() {
-  const pts = calc().weights;
-  const W = svg.clientWidth || 400, H = 220, P = {l: 40, r: 12, t: 14, b: 26};
-  if (pts.length < 2) { svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="currentColor" opacity=".6" font-size="14">Registre 2 pesagens para ver o gráfico</text>`; return; }
-  const ws = pts.map(p => p.weight).concat(cfg.goal ? [cfg.goal] : []);
+  const pts = calc().weights.filter(e => e.date >= cfg.startDate);
+  const W = svg.clientWidth || 400, H = 240, P = {l: 40, r: 12, t: 14, b: 26};
+  const d0 = cfg.startDate, d1 = cfg.deadline;
+  const ws = pts.map(p => p.weight).concat([cfg.start, cfg.goal]);
   const lo = Math.floor(Math.min(...ws) - 1), hi = Math.ceil(Math.max(...ws) + 1);
-  const t0 = parseDay(pts[0].date), t1 = parseDay(pts.at(-1).date), span = (t1 - t0) || 1;
-  const x = d => P.l + (parseDay(d) - t0) / span * (W - P.l - P.r);
+  const span = diffDays(d0, d1) || 1;
+  const x = d => P.l + Math.min(1, diffDays(d0, d) / span) * (W - P.l - P.r);
   const y = w => P.t + (hi - w) / (hi - lo) * (H - P.t - P.b);
-  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)},${y(p.weight).toFixed(1)}`).join('');
   const ticks = [lo, Math.round((lo + hi) / 2), hi];
+  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${x(p.date).toFixed(1)},${y(p.weight).toFixed(1)}`).join('');
+  const t = today();
   svg.innerHTML =
-    ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${P.l - 6}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="var(--soft)">${t}</text>`).join('') +
-    (cfg.goal ? `<line x1="${P.l}" x2="${W - P.r}" y1="${y(cfg.goal)}" y2="${y(cfg.goal)}" stroke="var(--acc)" stroke-dasharray="5 4"/><text x="${W - P.r}" y="${y(cfg.goal) - 6}" text-anchor="end" font-size="12" fill="var(--acc)">meta ${fmt(cfg.goal)}</text>` : '') +
-    `<path d="${line}" fill="none" stroke="var(--sky)" stroke-width="3" stroke-linejoin="round"/>` +
+    ticks.map(v => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="12" fill="var(--soft)">${v}</text>`).join('') +
+    (t >= d0 && t <= d1 ? `<line x1="${x(t)}" x2="${x(t)}" y1="${P.t}" y2="${H - P.b}" stroke="var(--soft)" stroke-dasharray="2 4"/>` : '') +
+    `<line x1="${x(d0)}" y1="${y(cfg.start)}" x2="${x(d1)}" y2="${y(cfg.goal)}" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 5"/>` +
+    `<text x="${W - P.r}" y="${y(cfg.goal) + 16}" text-anchor="end" font-size="12" fill="var(--acc)">meta ${fmt(cfg.goal)}</text>` +
+    (pts.length > 1 ? `<path d="${line}" fill="none" stroke="var(--sky)" stroke-width="3" stroke-linejoin="round"/>` : '') +
     pts.map(p => `<circle cx="${x(p.date)}" cy="${y(p.weight)}" r="3.5" fill="var(--sky)"/>`).join('') +
-    `<text x="${P.l}" y="${H - 6}" font-size="12" fill="var(--soft)">${brDate(pts[0].date)}</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end" font-size="12" fill="var(--soft)">${brDate(pts.at(-1).date)}</text>`;
+    `<text x="${P.l}" y="${H - 6}" font-size="12" fill="var(--soft)">${brShort(d0)}</text><text x="${W - P.r}" y="${H - 6}" text-anchor="end" font-size="12" fill="var(--soft)">${brShort(d1)}</text>`;
 }
 const chartObserver = new ResizeObserver(drawChart);
 chartObserver.observe(svg);
 
-/* ---------- Ações do usuário ---------- */
+/* ---------- Salvar um registro ---------- */
 $('fDate').value = today();
 
-$('fEntry').addEventListener('submit', async ev => {
+$('fEntry').addEventListener('submit', ev => {
   ev.preventDefault();
   const e = {
     id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     date: $('fDate').value || today(),
     weight: num($('fWeight').value),
+    waist: num($('fWaist').value),
+    diet: document.querySelector('input[name=diet]:checked')?.value || '',
+    kcal: num($('fKcal').value),
+    water: num($('fWater').value),
+    train: $('fTrain').value,
+    trainMin: num($('fTrainMin').value),
     km: num($('fKm').value),
     min: num($('fMin').value),
     note: $('fNote').value.trim(),
     saved: Date.now()
   };
-  if (e.weight == null && !e.km) { $('status').textContent = 'Preencha o peso ou a corrida.'; return; }
+  const vazio = e.weight == null && e.waist == null && !e.diet && !e.kcal && !e.water && !e.train && !e.km && !e.note;
+  if (vazio) { $('status').textContent = 'Preencha pelo menos uma coisa: peso, dieta, treino ou corrida.'; return; }
   entries.push(e);
+  try { store.saveEntries(); $('status').textContent = 'Registro salvo.'; }
+  catch { $('status').textContent = 'Não consegui salvar. O armazenamento do celular pode estar cheio.'; }
+  ['fWeight', 'fWaist', 'fKcal', 'fWater', 'fTrainMin', 'fKm', 'fMin', 'fNote'].forEach(id => $(id).value = '');
+  $('fTrain').value = '';
+  $('dNone').checked = true;
   render();
-  ['fWeight', 'fKm', 'fMin', 'fNote'].forEach(id => $(id).value = '');
-  $('fDate').value = today();
-  try { await store.saveEntry(e); $('status').textContent = 'Registro salvo.'; }
-  catch { $('status').textContent = 'Não consegui salvar agora. Tente de novo.'; }
 });
 
-$('fGoal').addEventListener('submit', async ev => {
-  ev.preventDefault();
-  cfg = { goal: num($('gWeight').value), height: num($('gHeight').value), kmGoal: num($('gKm').value), days: num($('gDays').value) || 3 };
-  render();
-  try { await store.saveCfg(); $('status').textContent = 'Meta salva.'; }
-  catch { $('status').textContent = 'Não consegui salvar a meta agora.'; }
-});
-
-$('histWrap').addEventListener('click', async ev => {
-  const id = ev.target.closest('[data-del]')?.dataset.del;
-  if (!id) return;
-  const b = ev.target;
-  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Confirmar'; return; } // pede confirmação no próprio botão
-  entries = entries.filter(e => e.id !== id);
-  render();
-  try { await store.removeEntry(id); } catch { $('status').textContent = 'Não consegui apagar agora.'; }
-});
-
+/* ---------- Meta ---------- */
 function fillGoalForm() {
+  $('gStart').value = cfg.start ?? '';
+  $('gStartDate').value = cfg.startDate ?? '';
   $('gWeight').value = cfg.goal ?? '';
+  $('gEnd').value = cfg.deadline ?? '';
   $('gHeight').value = cfg.height ?? '';
-  $('gKm').value = cfg.kmGoal ?? '';
-  $('gDays').value = cfg.days ?? 3;
+  $('gDays').value = cfg.days ?? 2;
 }
+
+$('fGoal').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const novo = {
+    start: num($('gStart').value) ?? PADRAO.start,
+    startDate: $('gStartDate').value || PADRAO.startDate,
+    goal: num($('gWeight').value) ?? PADRAO.goal,
+    deadline: $('gEnd').value || PADRAO.deadline,
+    height: num($('gHeight').value),
+    days: num($('gDays').value) || 2
+  };
+  if (novo.deadline <= novo.startDate) { $('status').textContent = 'A data limite precisa ser depois da data de início.'; return; }
+  cfg = { ...cfg, ...novo };
+  try { store.saveCfg(); $('status').textContent = 'Meta salva.'; } catch {}
+  render();
+});
+
+/* ---------- Apagar (pede confirmação no próprio botão) ---------- */
+$('histWrap').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-del]');
+  if (!b) return;
+  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Confirmar'; return; }
+  entries = entries.filter(e => e.id !== b.dataset.del);
+  try { store.saveEntries(); } catch {}
+  render();
+});
 
 /* ---------- Notificações ---------- */
 let swReg = null;
@@ -351,13 +541,15 @@ function notifInfo(msg) {
   $('bNotif').style.display = st === 'granted' ? 'none' : '';
 }
 
+async function pedirSync() {
+  // Pede ao Chrome para acordar o app de tempos em tempos (cerca de 1x por dia)
+  try { await (swReg || await navigator.serviceWorker.ready).periodicSync?.register('lembrete', { minInterval: 12 * 60 * 60 * 1000 }); } catch {}
+}
+
 $('bNotif').addEventListener('click', async () => {
   if (!('Notification' in window)) return notifInfo();
   const p = await Notification.requestPermission();
-  if (p === 'granted') {
-    // Pede ao Chrome para acordar o app de tempos em tempos (cerca de 1x por dia)
-    try { await swReg?.periodicSync?.register('lembrete', { minInterval: 12 * 60 * 60 * 1000 }); } catch {}
-  }
+  if (p === 'granted') await pedirSync();
   notifInfo();
 });
 
@@ -369,7 +561,8 @@ $('bTest').addEventListener('click', async () => {
 // Ao abrir o app: se estiver atrasado, avisa (no máximo 1x por dia)
 function checkOverdue() {
   const d = calc().daysSince;
-  if (d == null || d < (cfg.days || 3) || window.Notification?.permission !== 'granted') return;
+  if (window.Notification?.permission === 'granted') pedirSync();
+  if (d == null || d < (cfg.days || 2) || window.Notification?.permission !== 'granted') return;
   if (localStorage.getItem('evo.notified') === today()) return;
   localStorage.setItem('evo.notified', today());
   navigator.serviceWorker?.ready.then(r => r.showNotification('Minha evolução', { body: `Já faz ${d} dias sem registro. Bora lançar o de hoje?`, icon: 'icon-192.png' }));
@@ -394,30 +587,26 @@ $('fImport').addEventListener('change', async ev => {
     const ids = new Set(entries.map(e => e.id));
     entries = entries.concat(d.entries.filter(e => e && e.id && e.date && !ids.has(e.id)));
     if (d.cfg) cfg = { ...cfg, ...d.cfg };
-    await store.saveEntry(); await store.saveCfg();
+    store.saveEntries(); store.saveCfg();
     fillGoalForm(); render();
     notifInfo('Backup restaurado.');
   } catch { notifInfo('Esse arquivo não parece um backup do app.'); }
   ev.target.value = '';
 });
 
-/* ---------- Início: carrega os dados ---------- */
+/* ---------- Início ---------- */
+const d = store.load();
+entries = Array.isArray(d.entries) ? d.entries : [];
+// A meta da versão anterior só tinha "goal": completamos com o desafio
+if (d.cfg) cfg = { ...PADRAO, ...Object.fromEntries(Object.entries(d.cfg).filter(([k, v]) => v != null && k in PADRAO)) };
+// Se a meta salva era de antes do desafio, assume o desafio novo
+if (!d.cfg?.deadline) { cfg.goal = PADRAO.goal; }
+$('status').textContent = 'Dados salvos neste aparelho.';
+fillGoalForm();
 render();
-(async () => {
-    store = local;
-  try {
-    const d = await store.load();
-    entries = d.entries || [];
-    if (d.cfg) cfg = { ...cfg, ...d.cfg };
-    $('status').textContent = 'Dados salvos neste aparelho.';
-    shareWithSW();
-  } catch { $('status').textContent = 'Não consegui carregar os dados. Recarregue a página.'; }
-  fillGoalForm();
-  render();
-  checkOverdue();
-})();
+shareWithSW();
+checkOverdue();
 notifInfo();
-
 }
 </script>
 </body>

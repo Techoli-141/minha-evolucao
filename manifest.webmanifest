@@ -1,7 +1,7 @@
 {
   "name": "Minha evolução",
   "short_name": "Evolução",
-  "description": "Acompanhe seu peso e suas corridas ao longo do ano.",
+  "description": "Saúde, desafios, metas e finanças num lugar só, com modo foco.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -9,7 +9,23 @@
   "theme_color": "#000000",
   "lang": "pt-BR",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

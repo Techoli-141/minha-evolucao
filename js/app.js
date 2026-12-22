@@ -92,18 +92,13 @@ addEventListener('hashchange', () => show(location.hash.slice(1) || 'inicio', fa
 
 /* ---------- Configurações ---------- */
 function renderConfig() {
-  $('cKcal').value = cfg.kcalAlvo ?? '';
-  $('cProt').value = cfg.protAlvo ?? '';
-  $('cCarb').value = cfg.carbAlvo ?? '';
-  $('cFat').value = cfg.fatAlvo ?? '';
   $('cHeight').value = cfg.height ?? '';
   $('cDays').value = cfg.days ?? 2;
   notifInfo();
 }
 $('fMacro').addEventListener('submit', ev => {
   ev.preventDefault();
-  cfg = { ...cfg, kcalAlvo: num($('cKcal').value), protAlvo: num($('cProt').value), carbAlvo: num($('cCarb').value),
-          fatAlvo: num($('cFat').value), height: num($('cHeight').value), days: num($('cDays').value) || 2 };
+  cfg = { ...cfg, height: num($('cHeight').value), days: num($('cDays').value) || 2 };
   $('cfgStatus').textContent = store.saveCfg() ? 'Configurações salvas.' : 'Não consegui salvar.';
 });
 
@@ -179,5 +174,6 @@ shareWithSW();
 let pedido = location.hash.slice(1);
 if (foco && ORDEM.includes(pedido) && pedido !== foco.area) pedido = foco.area;
 show(pedido || (foco ? foco.area : 'inicio'));
+window.renderTreino?.();
 checkOverdue();
 }

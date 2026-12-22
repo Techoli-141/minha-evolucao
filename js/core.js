@@ -6,8 +6,7 @@
        {id, date, weight, waist, diet, prot, carb, fat, kcal, water,
         train, trainMin, km, min, note, saved}
    - cfg: configurações e o desafio
-       {start, startDate, goal, deadline, height, days,
-        kcalAlvo, protAlvo, carbAlvo, fatAlvo}
+       {start, startDate, goal, deadline, height, days}
    - metas: [{id, title, area, target, current, unit, deadline, done}]
    - fin:   [{id, date, type: 'in'|'out', cat, value, desc}]
 
@@ -37,8 +36,7 @@ const brShort = s => parseDay(s).toLocaleDateString('pt-BR', {day: '2-digit', mo
 const mondayOf = s => addDays(s, -((parseDay(s).getDay() + 6) % 7)); // semana começa na segunda
 
 /* ---------- Estado ---------- */
-const PADRAO = { start: 90, startDate: '2026-12-21', goal: 80, deadline: '2027-02-28', height: null, days: 2,
-                 kcalAlvo: 2100, protAlvo: null, carbAlvo: null, fatAlvo: null };
+const PADRAO = { start: 90, startDate: '2026-12-21', goal: 80, deadline: '2027-02-28', height: null, days: 2 };
 let entries = [];
 let cfg = { ...PADRAO };
 let metas = [];
@@ -54,7 +52,6 @@ const store = {
     const saved = read('evo.cfg', null);
     if (saved) cfg = { ...PADRAO, ...Object.fromEntries(Object.entries(saved).filter(([k, v]) => v != null && k in PADRAO)) };
     if (!saved?.deadline) cfg.goal = PADRAO.goal; // meta da 1ª versão: assume o desafio
-    if (saved && !('kcalAlvo' in saved)) cfg.kcalAlvo = PADRAO.kcalAlvo; // meta de 2.100 kcal por dia
     metas = read('evo.metas', []);
     fin = read('evo.fin', []);
   },

@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -65,17 +65,13 @@
       <label>Cintura (cm)<input type="number" id="fWaist" step="0.5" min="40" max="200" inputmode="decimal" placeholder="na altura do umbigo"></label>
 
       <fieldset>
-        <legend>Dieta e macronutrientes</legend>
+        <legend>Dieta</legend>
         <div class="seg" role="radiogroup" aria-label="Como foi a dieta">
           <label><input type="radio" name="diet" id="dOk" value="ok"><span>Dentro</span></label>
           <label><input type="radio" name="diet" id="dPar" value="parcial"><span>Parcial</span></label>
           <label><input type="radio" name="diet" id="dFora" value="fora"><span>Fora</span></label>
           <label><input type="radio" name="diet" id="dNone" value="" checked><span>Não registrar</span></label>
         </div>
-        <label>Proteína (g)<input type="number" id="fProt" step="1" min="0" max="1000" inputmode="numeric" placeholder="ex.: 40"></label>
-        <label>Carboidrato (g)<input type="number" id="fCarb" step="1" min="0" max="2000" inputmode="numeric" placeholder="ex.: 60"></label>
-        <label>Gordura (g)<input type="number" id="fFat" step="1" min="0" max="1000" inputmode="numeric" placeholder="ex.: 15"></label>
-        <label>Calorias<input type="number" id="fKcal" step="10" min="0" max="10000" inputmode="numeric" placeholder="calcula sozinho"></label>
         <label>Água (litros)<input type="number" id="fWater" step="0.1" min="0" max="15" inputmode="decimal" placeholder="ex.: 0,5"></label>
       </fieldset>
 
@@ -103,11 +99,6 @@
     <p class="status" id="status"></p>
   </div></section>
 
-  <section class="band" style="padding-top:0"><div class="wrap">
-    <h2>Macros de hoje</h2>
-    <p class="status" id="macroHint" style="margin:-6px 0 12px"></p>
-    <div class="bars" id="macros"></div>
-  </div></section>
 
   <section class="band" style="padding-top:0"><div class="wrap">
     <h2>Esta semana</h2>
@@ -251,17 +242,13 @@
 <!-- =================== CONFIGURAÇÕES =================== -->
 <main data-area="config" hidden>
   <section class="band"><div class="wrap">
-    <h2>Metas diárias de macros</h2>
+    <h2>Ajustes</h2>
     <form id="fMacro">
-      <label>Calorias<input type="number" id="cKcal" step="10" min="0" inputmode="numeric" placeholder="ex.: 2000"></label>
-      <label>Proteína (g)<input type="number" id="cProt" step="1" min="0" inputmode="numeric" placeholder="ex.: 180"></label>
-      <label>Carboidrato (g)<input type="number" id="cCarb" step="1" min="0" inputmode="numeric" placeholder="ex.: 180"></label>
-      <label>Gordura (g)<input type="number" id="cFat" step="1" min="0" inputmode="numeric" placeholder="ex.: 60"></label>
       <label>Altura (cm)<input type="number" id="cHeight" step="1" min="100" max="250" inputmode="numeric"></label>
       <label>Lembrar se ficar sem registro por (dias)<input type="number" id="cDays" step="1" min="1" max="30"></label>
       <button type="submit">Salvar</button>
     </form>
-    <p class="status" id="cfgStatus">Os valores de macros são decisão sua ou do seu nutricionista: o app só compara o que você comeu com eles.</p>
+    <p class="status" id="cfgStatus"></p>
 
     <h2 style="margin-top:36px">Notificações e backup</h2>
     <div class="tools">
@@ -287,12 +274,12 @@
 </dialog>
 
 <!-- A ordem importa: core primeiro (funções e dados), app.js por último (liga tudo) -->
-<script src="js/core.js"></script>
-<script src="js/treino.js"></script>
-<script src="js/saude.js"></script>
-<script src="js/desafios.js"></script>
-<script src="js/metas.js"></script>
-<script src="js/financeiro.js"></script>
-<script src="js/app.js"></script>
+<script src="js/core.js?v=5"></script>
+<script src="js/treino.js?v=5"></script>
+<script src="js/saude.js?v=5"></script>
+<script src="js/desafios.js?v=5"></script>
+<script src="js/metas.js?v=5"></script>
+<script src="js/financeiro.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>

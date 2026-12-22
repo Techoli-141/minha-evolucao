@@ -1,5 +1,5 @@
 /* ============================================================
-   saude.js — peso, cintura, dieta, macronutrientes, treino e corrida
+   saude.js — peso, cintura, dieta, treino e corrida
    ============================================================ */
 {
 const DIETA = { ok: 'Dentro', parcial: 'Parcial', fora: 'Fora' };
@@ -19,17 +19,6 @@ function render() {
   const r = $('remind');
   if (since != null && since >= (cfg.days || 2)) { r.style.display = 'block'; r.textContent = `Já faz ${since} dias sem registro. Bora lançar o de hoje?`; }
   else r.style.display = 'none';
-
-  // Macros de hoje × metas diárias
-  const h = days[t] || { prot: 0, carb: 0, fat: 0, kcal: 0, water: 0 };
-  const alvo = [['Calorias', h.kcal, cfg.kcalAlvo, 'kcal'], ['Proteína', h.prot, cfg.protAlvo, 'g'], ['Carboidrato', h.carb, cfg.carbAlvo, 'g'], ['Gordura', h.fat, cfg.fatAlvo, 'g']];
-  const temAlvo = alvo.some(a => a[2]);
-  $('macroHint').textContent = temAlvo ? 'Soma de tudo que você lançou hoje.' : 'Defina suas metas diárias de macros na engrenagem, no topo.';
-  $('macros').innerHTML = alvo.map(([n, v, a, u]) => {
-    const pct = a ? v / a * 100 : 0;
-    const over = a && v > a * 1.05 && n !== 'Proteína';
-    return barRow(n, pct, a ? `${fmt(v, 0)} / ${fmt(a, 0)} ${u}` : `${fmt(v, 0)} ${u}`, over ? 'over' : '');
-  }).join('') + barRow('Água', h.water / 3 * 100, `${fmt(h.water)} L`);
 
   // Esta semana (segunda a domingo)
   const mon = mondayOf(t);
@@ -88,10 +77,6 @@ $('fEntry').addEventListener('submit', ev => {
     weight: num($('fWeight').value),
     waist: num($('fWaist').value),
     diet: document.querySelector('input[name=diet]:checked')?.value || '',
-    prot: num($('fProt').value),
-    carb: num($('fCarb').value),
-    fat: num($('fFat').value),
-    kcal: num($('fKcal').value),
     water: num($('fWater').value),
     train: $('fTrain').value,
     trainMin: num($('fTrainMin').value),
@@ -101,10 +86,10 @@ $('fEntry').addEventListener('submit', ev => {
     saved: Date.now()
   };
   const campos = ['weight', 'waist', 'diet', 'prot', 'carb', 'fat', 'kcal', 'water', 'train', 'km', 'note'];
-  if (!campos.some(k => e[k])) { $('status').textContent = 'Preencha pelo menos uma coisa: peso, dieta, macros, treino ou corrida.'; return; }
+  if (!campos.some(k => e[k])) { $('status').textContent = 'Preencha pelo menos uma coisa: peso, dieta, treino ou corrida.'; return; }
   entries.push(e);
   $('status').textContent = store.saveEntries() ? 'Registro salvo.' : 'Não consegui salvar. O armazenamento pode estar cheio.';
-  ['fWeight', 'fWaist', 'fProt', 'fCarb', 'fFat', 'fKcal', 'fWater', 'fTrainMin', 'fKm', 'fMin', 'fNote'].forEach(id => $(id).value = '');
+  ['fWeight', 'fWaist', 'fWater', 'fTrainMin', 'fKm', 'fMin', 'fNote'].forEach(id => $(id).value = '');
   $('fTrain').value = '';
   $('dNone').checked = true;
   render();
@@ -122,7 +107,7 @@ const saudeObserver = new ResizeObserver(() => drawWeight($('chartSaude')));
 saudeObserver.observe($('chartSaude'));
 
 AREAS.saude = {
-  nome: 'Saúde', cor: '#4fd18b', desc: 'Peso, dieta, macros, treino e corrida',
+  nome: 'Saúde', cor: '#4fd18b', desc: 'Peso, dieta, treino e corrida',
   render,
   resumo() {
     const w = weightsOf(sortedEntries()).at(-1);

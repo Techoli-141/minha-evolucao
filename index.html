@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -46,6 +46,19 @@
 <!-- =================== SAÚDE =================== -->
 <main data-area="saude" hidden>
   <section class="band"><div class="wrap">
+    <div class="panel" id="avatarBox">
+      <div id="avatar" tabindex="0" role="img" aria-label="Seu avatar 3D. Arraste ou use as setas para girar."><p id="avatarMsg">Carregando…</p></div>
+      <div class="tools views">
+        <button type="button" class="acc" id="btnWave" hidden>Acenar</button>
+        <button type="button" class="ghost" data-turn="0" hidden>Frente</button>
+        <button type="button" class="ghost" data-turn="1.571" hidden>Lado</button>
+        <button type="button" class="ghost" data-turn="3.1416" hidden>Costas</button>
+        <label class="file" id="avatarFileLbl" for="avatarFile">Carregar avatar<input type="file" id="avatarFile" accept="application/json,.json"></label>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="band" style="padding-top:0"><div class="wrap">
     <div class="remind" id="remind"></div>
     <h2>Treino de hoje</h2>
     <div class="seg" id="treinoTabs" role="radiogroup" aria-label="Dia do treino"></div>
@@ -274,12 +287,13 @@
 </dialog>
 
 <!-- A ordem importa: core primeiro (funções e dados), app.js por último (liga tudo) -->
-<script src="js/core.js?v=5"></script>
-<script src="js/treino.js?v=5"></script>
-<script src="js/saude.js?v=5"></script>
-<script src="js/desafios.js?v=5"></script>
-<script src="js/metas.js?v=5"></script>
-<script src="js/financeiro.js?v=5"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/core.js?v=7"></script>
+<script src="js/treino.js?v=7"></script>
+<script src="js/saude.js?v=7"></script>
+<script src="js/desafios.js?v=7"></script>
+<script src="js/metas.js?v=7"></script>
+<script src="js/financeiro.js?v=7"></script>
+<script src="js/avatar-app.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>

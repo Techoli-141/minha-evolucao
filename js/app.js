@@ -25,6 +25,7 @@ function show(area, push = true) {
   if (area === 'inicio') renderHome();
   else if (area === 'config') renderConfig();
   else AREAS[area].render();
+  if (area === 'saude') window.avatarShow?.(); else window.avatarHide?.();
   renderNav();
   scrollTo(0, 0);
 }

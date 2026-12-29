@@ -141,11 +141,3 @@ dialog .tools{justify-content:flex-end}
 .ex.feito b{color:var(--ok);text-decoration:line-through}
 .carga{display:flex !important;align-items:center;gap:6px;flex:none}
 .carga input{width:76px;text-align:right}
-
-/* ===== Avatar 3D ===== */
-#avatar{position:relative;height:min(62vh,560px);min-height:360px;cursor:grab;border-radius:14px;background:radial-gradient(ellipse at 50% 85%,#0d2233 0,#000 70%)}
-#avatar:active{cursor:grabbing}
-#avatar:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#avatar canvas{display:block;position:absolute;inset:0}
-#avatarMsg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;margin:0;padding:16px;color:var(--soft)}
-.views{justify-content:center;margin-top:12px}

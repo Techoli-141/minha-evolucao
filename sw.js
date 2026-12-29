@@ -2,8 +2,8 @@
    - Guarda os arquivos do app para ele abrir mesmo sem internet.
    - Quando o Chrome acorda o app (periodic sync), confere se você
      está há muitos dias sem registro e mostra uma notificação. */
-const VERSAO = 'evo-v7';
-const ARQUIVOS = ['./', 'index.html', 'style.css', 'js/core.js', 'js/treino.js', 'js/saude.js', 'js/desafios.js', 'js/metas.js', 'js/financeiro.js', 'js/avatar-app.js', 'js/app.js',
+const VERSAO = 'evo-v8';
+const ARQUIVOS = ['./', 'index.html', 'style.css', 'js/core.js', 'js/treino.js', 'js/saude.js', 'js/desafios.js', 'js/metas.js', 'js/financeiro.js', 'js/app.js',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
@@ -12,7 +12,8 @@ self.addEventListener('install', e => {
 });
 
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('evo-v') && k !== VERSAO).map(k => caches.delete(k)))));
+  // apaga versões antigas e o avatar 3D que foi removido do app
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => (k.startsWith('evo-v') && k !== VERSAO) || k === 'evo-avatar').map(k => caches.delete(k)))));
   self.clients.claim();
 });
 

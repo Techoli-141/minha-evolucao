@@ -25,7 +25,6 @@ function show(area, push = true) {
   if (area === 'inicio') renderHome();
   else if (area === 'config') renderConfig();
   else AREAS[area].render();
-  meuAvatar.mostrar(area === 'saude'); // anima só com a Saúde aberta
   renderNav();
   scrollTo(0, 0);
 }
